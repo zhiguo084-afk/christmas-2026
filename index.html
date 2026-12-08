@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no, email=no" />
+  <meta name="x5-orientation" content="portrait" />
+  <meta name="screen-orientation" content="portrait" />
+  <title>致亲爱的你 · Zach 的圣诞盲盒夜邀请函</title>
+  <meta name="description" content="尊敬的贵宾，主人 Zach 诚邀您共赴 2026.12.25 圣诞盲盒交换夜！" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎄 尊敬的贵宾 · Zach 邀您共赴圣诞之约" />
+  <meta property="og:description" content="2026.12.25（周五）19:30 · 金城高尔夫二期 · 轻触拆开你的圣诞惊喜密函" />
+  <meta property="og:image" content="./assets/cover_envelope.jpg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Desktop ambient theater backdrop -->
+  <div class="desktop-backdrop" aria-hidden="true"></div>
+
+  <!-- 9:16 Main Mobile Stage -->
+  <main id="stage" class="stage" aria-label="Zach 圣诞盲盒夜邀请函">
+    <!-- Top progress & audio controls (visible during video playback) -->
+    <header id="hud" class="hud hidden">
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="hud-bar">
+        <span id="act-indicator" class="act-indicator">序章 · 启程</span>
+        <button id="btn-audio" class="icon-pill" type="button" aria-label="切换背景音乐">
+          <span id="audio-icon">🔊</span>
+          <span id="audio-label">音效开</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =====================================================
+         ACT 0: COVER ENVELOPE STAGE (Tap to Open)
+         ===================================================== -->
+    <section id="cover-stage" class="cover-stage is-active" aria-label="邀请函封面">
+      <img
+        src="./assets/cover_envelope.jpg"
+        alt="毛毡圣诞邀请函信封"
+        class="cover-bg"
+      />
+      <div class="cover-vignette"></div>
+
+      <!-- Top ceremonial header -->
+      <div class="cover-header">
+        <div class="gold-eyebrow">CHRISTMAS EVE · 2026.12.25</div>
+        <h1 class="cover-title gold-text">圣诞奇遇密函</h1>
+        <p class="cover-subtitle">主人 Zach 诚挚呈递</p>
+      </div>
+
+      <!-- Pulsing seal hotspot over the envelope star button -->
+      <div class="seal-hotspot" aria-hidden="true">
+        <span class="seal-ring seal-ring-1"></span>
+        <span class="seal-ring seal-ring-2"></span>
+      </div>
+
+      <!-- Bottom interactive open button -->
+      <div class="cover-footer">
+        <button id="btn-open" class="open-btn" type="button" disabled>
+          <span class="open-btn-sparkle">✦</span>
+          <span id="open-btn-text">正在准备圣诞惊喜…</span>
+          <span class="open-btn-sparkle">✦</span>
+        </button>
+        <p class="cover-hint">建议开启声音 · 获得最佳童话体验</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIDEO TIMELINE STAGE (Acts 1 - 4)
+         ===================================================== -->
+    <section id="video-stage" class="video-stage hidden" aria-label="圣诞邀请函动画">
+      <!-- Scene layers with 2.5D Ken Burns + walking sway -->
+      <div id="scene-1" class="scene-layer" data-act="1">
+        <img src="./assets/scene1_intro.jpg" alt="圣诞老人拿着绿色盲盒礼盒" class="scene-img" />
+        <div class="scene-scrim scene-scrim-top"></div>
+        <div class="magic-aura aura-santa"></div>
+      </div>
+
+      <div id="scene-2" class="scene-layer" data-act="2">
+        <img src="./assets/scene2_gift1.jpg" alt="圣诞老人沿着丝带路遇第一个盲盒礼盒" class="scene-img" />
+        <div class="scene-scrim scene-scrim-top"></div>
+        <div class="magic-aura aura-gift1"></div>
+      </div>
+
+      <div id="scene-3" class="scene-layer" data-act="3">
+        <img src="./assets/scene3_gift2.jpg" alt="圣诞老人打开第二份美食微醺礼盒" class="scene-img" />
+        <div class="scene-scrim scene-scrim-top"></div>
+        <div class="magic-aura aura-gift2"></div>
+      </div>
+
+      <div id="scene-4" class="scene-layer" data-act="4">
+        <img src="./assets/scene4_finale.jpg" alt="金色圣诞舞台与举杯致意的圣诞老人" class="scene-img" />
+        <div class="scene-scrim scene-scrim-finale"></div>
+        <div class="magic-aura aura-finale"></div>
+      </div>
+
+      <!-- Golden light portal flash overlay for magical transitions -->
+      <div id="portal-flash" class="portal-flash"></div>
+
+      <!-- Velvet Theater Curtain Reveal overlay for Act 4 -->
+      <div id="curtain-overlay" class="curtain-overlay">
+        <div class="curtain curtain-left"></div>
+        <div class="curtain curtain-right"></div>
+      </div>
+
+      <!-- Typography & Stitched Felt Ribbon Overlays -->
+      <div class="story-overlays">
+        <!-- Act 1 Overlay -->
+        <div id="overlay-1" class="story-card story-intro">
+          <div class="embroidered-en gold-text">Merry Christmas</div>
+          <div class="gold-divider">
+            <span class="divider-line"></span>
+            <span class="divider-star">❄</span>
+            <span class="divider-line"></span>
+          </div>
+          <p class="salutation">尊敬的贵宾</p>
+          <h2 class="invite-lead">主人 <span class="host-name">Zach</span> 诚邀您<br />共赴圣诞之约</h2>
+        </div>
+
+        <!-- Act 2 Overlay: Gift 1 -->
+        <div id="overlay-2" class="story-card story-ribbon">
+          <div class="felt-banner">
+            <div class="felt-banner-inner">
+              <span class="gift-badge">GIFT 01 · 入场暗号</span>
+              <h2 class="gift-title">神秘盲盒之约</h2>
+              <p class="gift-desc">
+                请携带一份<strong>包装精美</strong><br />
+                且价值 <strong>≥ 100 元</strong> 的盲盒礼物
+              </p>
+              <span class="gift-note">✦ 把未知的惊喜留给今晚的缘分 ✦</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Act 3 Overlay: Gift 2 -->
+        <div id="overlay-3" class="story-card story-ribbon">
+          <div class="felt-banner">
+            <div class="felt-banner-inner">
+              <span class="gift-badge">GIFT 02 · 夜宴时光</span>
+              <h2 class="gift-title">欢聚与微醺之夜</h2>
+              <div class="feast-chips">
+                <span class="feast-chip">🍰 精致美食</span>
+                <span class="feast-chip">🍷 暖冬小酌</span>
+                <span class="feast-chip">🎲 趣味桌游</span>
+                <span class="feast-chip">🎁 盲盒拆封</span>
+              </div>
+              <span class="gift-note">✦ 围炉举杯，笑语迎圣诞 ✦</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Act 4 Overlay: Gift 3 coordinate card before summary -->
+        <div id="overlay-4" class="story-card story-ribbon">
+          <div class="felt-banner felt-banner-gold">
+            <div class="felt-banner-inner">
+              <span class="gift-badge">GIFT 03 · 赴约坐标</span>
+              <h2 class="gift-title">2026.12.25（周五）19:30</h2>
+              <p class="gift-location">📍 金城高尔夫二期</p>
+              <span class="gift-note">✦ 圣诞铃响，准时相逢 ✦</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Keepsake Summary Card (stably freezes at end of Act 4) -->
+        <div id="finale-card" class="finale-card">
+          <div class="finale-panel">
+            <div class="finale-header">
+              <span class="finale-en gold-text">Merry Christmas</span>
+              <p class="finale-lead">尊敬的贵宾，主人 <strong>Zach</strong> 诚邀您共赴圣诞之约</p>
+            </div>
+
+            <ul class="finale-list">
+              <li class="finale-item">
+                <span class="item-icon">🎁</span>
+                <div class="item-text">
+                  <span class="item-label">入场暗号</span>
+                  <span class="item-value">携带包装精美、价值 ≥ 100 元盲盒礼物</span>
+                </div>
+              </li>
+              <li class="finale-item">
+                <span class="item-icon">🍷</span>
+                <div class="item-text">
+                  <span class="item-label">夜宴时光</span>
+                  <span class="item-value">精致美食 · 暖冬小酌 · 趣味桌游 · 盲盒拆封</span>
+                </div>
+              </li>
+              <li class="finale-item">
+                <span class="item-icon">🕰️</span>
+                <div class="item-text">
+                  <span class="item-label">赴约坐标</span>
+                  <span class="item-value">2026.12.25（周五）19:30 · 金城高尔夫二期</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="finale-sign">Host: Zach · 敬候光临</div>
+          </div>
+
+          <div class="finale-actions">
+            <button id="btn-replay" class="action-btn action-primary" type="button">
+              ↻ 重播动画
+            </button>
+            <button id="btn-finale-audio" class="action-btn action-secondary" type="button">
+              🔊 音乐：开启
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Continuous Snowflakes & Golden Fairy Dust Canvas -->
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  </main>
+
+  <script src="./audio.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
