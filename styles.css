@@ -139,12 +139,13 @@ body {
 }
 
 .progress-fill {
-  width: 0%;
+  width: 100%;
   height: 100%;
   border-radius: 99px;
   background: linear-gradient(90deg, #f3c86a, #fff6cf, #f3c86a);
-  box-shadow: 0 0 8px rgba(255, 225, 138, 0.9);
-  transition: width 0.08s linear;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 .hud-bar {
@@ -184,6 +185,13 @@ body {
   transform: scale(0.94);
 }
 
+.icon-pill.needs-unlock {
+  border-color: #ffe396;
+  background: linear-gradient(90deg, #a61922, #c92b33);
+  box-shadow: 0 0 14px rgba(255, 218, 128, 0.7);
+  animation: btnFloat 1.4s ease-in-out infinite;
+}
+
 /* ==========================================================================
    ACT 0: COVER ENVELOPE STAGE
    ========================================================================== */
@@ -195,8 +203,13 @@ body {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
+  background: linear-gradient(180deg, #5e080f 0%, #8f111a 52%, #3d060a 100%);
   padding: calc(44px + env(safe-area-inset-top, 0px)) 24px calc(38px + env(safe-area-inset-bottom, 0px));
   transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cover-stage.is-ready {
+  cursor: pointer;
 }
 
 .cover-stage.is-opening {
@@ -365,7 +378,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 10;
-  background: #3d070c;
+  background: linear-gradient(180deg, #5e080f 0%, #8f111a 52%, #3d060a 100%);
 }
 
 .scene-layer {
@@ -373,8 +386,13 @@ body {
   inset: 0;
   opacity: 0;
   visibility: hidden;
+  background: linear-gradient(180deg, #5e080f 0%, #8f111a 52%, #3d060a 100%);
   transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.85s linear;
   overflow: hidden;
+}
+
+.scene-layer:not(.is-active):not(.is-leaving) .scene-img {
+  animation: none !important;
 }
 
 .scene-layer.is-active {
@@ -918,6 +936,31 @@ body {
   border: 1px solid rgba(255, 224, 158, 0.52);
   background: rgba(58, 7, 12, 0.86);
   color: #fff5df;
+}
+
+/* Subtle bottom audio volume hint toast */
+.sound-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 10px);
+  z-index: 35;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(46, 5, 9, 0.84);
+  border: 1px solid rgba(255, 224, 158, 0.36);
+  color: #fff0cc;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.sound-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 /* Helpers */

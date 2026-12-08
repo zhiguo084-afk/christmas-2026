@@ -12,6 +12,10 @@
   <meta property="og:title" content="🎄 尊敬的贵宾 · Zach 邀您共赴圣诞之约" />
   <meta property="og:description" content="2026.12.25（周五）19:30 · 金城高尔夫二期 · 轻触拆开你的圣诞惊喜密函" />
   <meta property="og:image" content="./assets/cover_envelope.jpg" />
+  <style>
+    html, body { background: #240407; margin: 0; }
+    .stage, .cover-stage { background: linear-gradient(180deg, #640810 0%, #8f111a 50%, #4a060b 100%); }
+  </style>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -211,7 +215,12 @@
           </div>
         </div>
       </div>
+      <!-- Gentle volume reminder pill at start of Act 1 -->
+      <div id="sound-toast" class="sound-toast" aria-live="polite">🎵 圣诞配乐已开启 · 若无声请调大手机音量</div>
     </section>
+
+    <!-- Native HTML5 audio element (uses iOS playback session so sound works even in Silent Mode) -->
+    <audio id="bgm-player" preload="auto" loop playsinline webkit-playsinline x5-playsinline></audio>
 
     <!-- Continuous Snowflakes & Golden Fairy Dust Canvas -->
     <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
