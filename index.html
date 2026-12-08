@@ -39,6 +39,7 @@
          ===================================================== -->
     <section id="cover-stage" class="cover-stage is-active" aria-label="邀请函封面">
       <img
+        id="cover-img"
         src="./assets/cover_envelope.jpg"
         alt="毛毡圣诞邀请函信封"
         class="cover-bg"
@@ -62,7 +63,7 @@
       <div class="cover-footer">
         <button id="btn-open" class="open-btn" type="button" disabled>
           <span class="open-btn-sparkle">✦</span>
-          <span id="open-btn-text">正在准备圣诞惊喜…</span>
+          <span id="open-btn-text">正在加载圣诞惊喜 0%</span>
           <span class="open-btn-sparkle">✦</span>
         </button>
         <p class="cover-hint">建议开启声音 · 获得最佳童话体验</p>
@@ -73,27 +74,27 @@
          VIDEO TIMELINE STAGE (Acts 1 - 4)
          ===================================================== -->
     <section id="video-stage" class="video-stage hidden" aria-label="圣诞邀请函动画">
-      <!-- Scene layers with 2.5D Ken Burns + walking sway -->
+      <!-- Scene layers with 2.5D Ken Burns -->
       <div id="scene-1" class="scene-layer" data-act="1">
-        <img src="./assets/scene1_intro.jpg" alt="圣诞老人拿着绿色盲盒礼盒" class="scene-img" />
+        <img data-src="./assets/scene1_intro.jpg" alt="圣诞老人拿着绿色盲盒礼盒" class="scene-img" />
         <div class="scene-scrim scene-scrim-top"></div>
         <div class="magic-aura aura-santa"></div>
       </div>
 
       <div id="scene-2" class="scene-layer" data-act="2">
-        <img src="./assets/scene2_gift1.jpg" alt="圣诞老人沿着丝带路遇第一个盲盒礼盒" class="scene-img" />
+        <img data-src="./assets/scene2_gift1.jpg" alt="圣诞老人沿着丝带路遇第一个盲盒礼盒" class="scene-img" />
         <div class="scene-scrim scene-scrim-top"></div>
         <div class="magic-aura aura-gift1"></div>
       </div>
 
       <div id="scene-3" class="scene-layer" data-act="3">
-        <img src="./assets/scene3_gift2.jpg" alt="圣诞老人打开第二份美食微醺礼盒" class="scene-img" />
+        <img data-src="./assets/scene3_gift2.jpg" alt="圣诞老人打开第二份美食微醺礼盒" class="scene-img" />
         <div class="scene-scrim scene-scrim-top"></div>
         <div class="magic-aura aura-gift2"></div>
       </div>
 
       <div id="scene-4" class="scene-layer" data-act="4">
-        <img src="./assets/scene4_finale.jpg" alt="金色圣诞舞台与举杯致意的圣诞老人" class="scene-img" />
+        <img data-src="./assets/scene4_finale.jpg" alt="金色圣诞舞台与举杯致意的圣诞老人" class="scene-img" />
         <div class="scene-scrim scene-scrim-finale"></div>
         <div class="magic-aura aura-finale"></div>
       </div>

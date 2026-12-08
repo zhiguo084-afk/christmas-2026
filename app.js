@@ -6,17 +6,14 @@
 
   const TOTAL_DURATION_MS = 22800; // ~22.8s full animated invitation
 
-  const ASSET_URLS = [
-    './assets/cover_envelope.jpg',
-    './assets/scene1_intro.jpg',
-    './assets/scene2_gift1.jpg',
-    './assets/scene3_gift2.jpg',
-    './assets/scene4_finale.jpg',
-  ];
+  function resolveAssetUrl(path) {
+    return (window.__INLINE_ASSETS__ && window.__INLINE_ASSETS__[path]) || path;
+  }
 
   // DOM References
   const stageEl = document.getElementById('stage');
   const coverStage = document.getElementById('cover-stage');
+  const coverImg = document.getElementById('cover-img');
   const videoStage = document.getElementById('video-stage');
   const hud = document.getElementById('hud');
   const progressFill = document.getElementById('progress-fill');
@@ -60,7 +57,8 @@
 
   function resizeCanvas() {
     const rect = stageEl.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const maxDpr = window.innerWidth < 540 ? 1.5 : 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     stageW = Math.max(1, rect.width);
     stageH = Math.max(1, rect.height);
     canvas.width = Math.round(stageW * dpr);
@@ -70,7 +68,7 @@
 
   function initSnowflakes() {
     snowflakes.length = 0;
-    const count = 42;
+    const count = window.innerWidth < 540 ? 24 : 40;
     for (let i = 0; i < count; i++) {
       snowflakes.push({
         x: Math.random() * stageW,
@@ -175,12 +173,19 @@
   }
 
   // =========================================================================
-  // Asset Preloader
+  // Two-Stage Staged Image Preloader + GPU img.decode()
   // =========================================================================
   function preloadAssets() {
-    let loaded = 0;
-    const total = ASSET_URLS.length;
+    const sceneImgs = Array.from(document.querySelectorAll('.scene-img[data-src]'));
+    const total = sceneImgs.length + 1; // cover + 4 scenes
+    let loadedCount = 0;
     let readyFired = false;
+
+    function updateProgress() {
+      if (readyFired) return;
+      const pct = Math.min(100, Math.round((loadedCount / total) * 100));
+      openBtnText.textContent = `正在加载圣诞惊喜 ${pct}%`;
+    }
 
     function markReady() {
       if (readyFired) return;
@@ -189,19 +194,79 @@
       openBtnText.textContent = '轻触拆开邀请函';
     }
 
-    ASSET_URLS.forEach((url) => {
-      const img = new Image();
-      img.onload = img.onerror = () => {
-        loaded += 1;
-        if (loaded >= total) {
-          markReady();
+    function loadSceneImg(imgEl) {
+      return new Promise((resolve) => {
+        const rawPath = imgEl.getAttribute('data-src');
+        const resolved = resolveAssetUrl(rawPath);
+        let retried = false;
+
+        function finish() {
+          loadedCount += 1;
+          updateProgress();
+          resolve();
         }
-      };
-      img.src = url;
+
+        imgEl.onload = () => {
+          if (typeof imgEl.decode === 'function') {
+            imgEl.decode().catch(() => {}).finally(finish);
+          } else {
+            finish();
+          }
+        };
+
+        imgEl.onerror = () => {
+          if (!retried && !resolved.startsWith('data:')) {
+            retried = true;
+            setTimeout(() => {
+              imgEl.src = `${resolved}?retry=1`;
+            }, 400);
+          } else {
+            finish();
+          }
+        };
+
+        imgEl.src = resolved;
+      });
+    }
+
+    function waitForCover() {
+      return new Promise((resolve) => {
+        if (!coverImg) {
+          loadedCount += 1;
+          updateProgress();
+          resolve();
+          return;
+        }
+        if (window.__INLINE_ASSETS__ && window.__INLINE_ASSETS__['./assets/cover_envelope.jpg']) {
+          coverImg.src = window.__INLINE_ASSETS__['./assets/cover_envelope.jpg'];
+        }
+        if (coverImg.complete && coverImg.naturalWidth > 0) {
+          loadedCount += 1;
+          updateProgress();
+          resolve();
+          return;
+        }
+        const onDone = () => {
+          loadedCount += 1;
+          updateProgress();
+          resolve();
+        };
+        coverImg.addEventListener('load', onDone, { once: true });
+        coverImg.addEventListener('error', onDone, { once: true });
+      });
+    }
+
+    // Stage 1: Cover gets full bandwidth first, then Stage 2: scenes in batches of 2
+    waitForCover().then(async () => {
+      for (let i = 0; i < sceneImgs.length; i += 2) {
+        const batch = sceneImgs.slice(i, i + 2);
+        await Promise.all(batch.map(loadSceneImg));
+      }
+      markReady();
     });
 
-    // Safety fallback after 3.5s on slow networks
-    setTimeout(markReady, 3500);
+    // Extreme network fallback only after 25s
+    setTimeout(markReady, 25000);
   }
 
   // =========================================================================
